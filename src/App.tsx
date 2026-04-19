@@ -281,39 +281,12 @@ const Hero: React.FC<HeroProps> = ({ scrollToSection }) => {
 
 const QuadroDocentes: React.FC = () => {
   const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
-  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-
-  useEffect(() => {
-    const checkTouchDevice = () => {
-      setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
-      setIsMobile(window.innerWidth <= 768);
-    };
-    checkTouchDevice();
-    
-    // Add resize listener to handle orientation changes
-    window.addEventListener('resize', checkTouchDevice);
-    return () => window.removeEventListener('resize', checkTouchDevice);
-  }, []);
 
   const handleCardClick = (index: number) => {
-    if (isTouchDevice) {
-      if (flippedIndex === index) {
-        setFlippedIndex(null);
-      } else {
-        setFlippedIndex(index);
-        // Small delay to ensure CSS transition works properly on mobile
-        if (isMobile) {
-          setTimeout(() => {
-            // Force reflow on mobile to ensure proper rendering
-            const card = document.querySelector(`.founder-card[data-index="${index}"]`);
-            if (card) {
-              card.classList.add('flipped-temp');
-              setTimeout(() => card.classList.remove('flipped-temp'), 50);
-            }
-          }, 10);
-        }
-      }
+    if (flippedIndex === index) {
+      setFlippedIndex(null);
+    } else {
+      setFlippedIndex(index);
     }
   };
 
@@ -362,7 +335,7 @@ const QuadroDocentes: React.FC = () => {
           <div
             key={index}
             data-index={index}
-            className={`founder-card ${!isTouchDevice ? 'hover-effect' : ''} ${flippedIndex === index ? 'flipped' : ''} animate-on-scroll`}
+            className={`founder-card ${flippedIndex === index ? 'flipped' : ''} animate-on-scroll`}
             onClick={() => handleCardClick(index)}
           >
             <div className="founder-card-inner">
@@ -374,7 +347,7 @@ const QuadroDocentes: React.FC = () => {
                 <div className="founder-name">{founder.name}</div>
                 <div className="founder-role">{founder.role}</div>
                 <div className="founder-flip-hint">
-                  {isTouchDevice ? '👆 Toque para virar' : '🖱️ Passe o mouse para saber mais'}
+                  👆 Toque para ver mais
                 </div>
               </div>
               <div className="founder-card-back">
