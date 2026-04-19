@@ -280,15 +280,7 @@ const Hero: React.FC<HeroProps> = ({ scrollToSection }) => {
 };
 
 const QuadroDocentes: React.FC = () => {
-  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
-
-  const handleCardClick = (index: number) => {
-    if (flippedIndex === index) {
-      setFlippedIndex(null);
-    } else {
-      setFlippedIndex(index);
-    }
-  };
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   const founders: Founder[] = [
     {
@@ -334,29 +326,16 @@ const QuadroDocentes: React.FC = () => {
         {founders.map((founder, index) => (
           <div
             key={index}
-            data-index={index}
-            className={`founder-card ${flippedIndex === index ? 'flipped' : ''} animate-on-scroll`}
-            onClick={() => handleCardClick(index)}
+            className={`founder-card animate-on-scroll ${expandedIndex === index ? 'expanded' : ''}`}
+            onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
           >
-            <div className="founder-card-inner">
-              <div className="founder-card-front">
-                <span className="founder-kanji">{founder.kanji}</span>
-                <div className="founder-img-wrapper">
-                  <img src={founder.image} alt={founder.name} className="founder-img" loading="lazy" />
-                </div>
-                <div className="founder-name">{founder.name}</div>
-                <div className="founder-role">{founder.role}</div>
-                <div className="founder-flip-hint">
-                  👆 Toque para ver mais
-                </div>
-              </div>
-              <div className="founder-card-back">
-                <div className="founder-back-kanji">{founder.kanji}</div>
-                <div className="founder-back-name">{founder.name}</div>
-                <div className="founder-back-role">{founder.role}</div>
-                <p className="founder-bio">{founder.bio}</p>
-              </div>
+            <div className="founder-img-wrapper">
+              <img src={founder.image} alt={founder.name} className="founder-img" loading="lazy" />
             </div>
+            <span className="founder-kanji">{founder.kanji}</span>
+            <div className="founder-name">{founder.name}</div>
+            <div className="founder-role">{founder.role}</div>
+            <div className="founder-bio-expanded">{founder.bio}</div>
           </div>
         ))}
       </div>
